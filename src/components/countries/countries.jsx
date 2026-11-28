@@ -18,8 +18,12 @@ const Countries = ({ countriesPromise }) => {
     }
     const handleVisitedCountries = (country) => {
         const flag = country.flags.flags.png;
-        if (!visitedCountryFlags.includes(flag)) {
-            setVisitedCountryFlags([...visitedCountryFlags, flag]);
+        if (visitedCountryFlags.includes(flag)) {
+            const reaminingFlags = visitedCountryFlags.filter((checkFlag) => checkFlag != flag)
+            setVisitedCountryFlags(reaminingFlags)
+        }
+        else {
+            setVisitedCountryFlags([...visitedCountryFlags, flag])
         }
     }
     return (<>
