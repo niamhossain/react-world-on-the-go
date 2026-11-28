@@ -7,10 +7,14 @@ const Countries = ({ countriesPromise }) => {
     const [visitedCountries, setVisitedCountries] = useState([]);
     const [visitedCountryFlags, setVisitedCountryFlags] = useState([]);
     const countriesCount = (country) => {
-        console.log('countries count clicked ', country)
-        visitedCountries.push(country);
-        const newVisitedCountries = [...visitedCountries];
-        setVisitedCountries(newVisitedCountries);
+        const visitedStatus = visitedCountries.some((checkCountry) => checkCountry.cca3.cca3 == country.cca3.cca3)
+        if (visitedStatus) {
+            const remainingCountries = visitedCountries.filter((checkCountry) => checkCountry.cca3.cca3 != country.cca3.cca3)
+            setVisitedCountries(remainingCountries);
+        }
+        else {
+            setVisitedCountries([...visitedCountries, country]);
+        }
     }
     const handleVisitedCountries = (country) => {
         visitedCountryFlags.push(country.flags.flags.png)
@@ -22,12 +26,12 @@ const Countries = ({ countriesPromise }) => {
         <h2>Total Countries visited: {visitedCountries.length}</h2>
         <ol>
             {
-            visitedCountries.map(country => <li>{country.name.common}</li>)
+                visitedCountries.map(country => <li>{country.name.common}</li>)
             }
         </ol>
         <div className="visited-flags-container">
             {
-                visitedCountryFlags.map(country =><img src={country} alt="" height={80} width={150}/>)
+                visitedCountryFlags.map(country => <img src={country} alt="" height={80} width={150} />)
             }
         </div>
         <div className="countriesStyle">
@@ -35,7 +39,7 @@ const Countries = ({ countriesPromise }) => {
                 countriesData.map(country => <Country country={country} key={country.cca3.cca3} countriesCount={countriesCount} handleVisitedCountries={handleVisitedCountries}></Country>)
             }
         </div>
-        </>
+    </>
     )
 }
 export default Countries 
