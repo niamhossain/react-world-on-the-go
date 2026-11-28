@@ -17,9 +17,10 @@ const Countries = ({ countriesPromise }) => {
         }
     }
     const handleVisitedCountries = (country) => {
-        visitedCountryFlags.push(country.flags.flags.png)
-        const newCountryFlags = [...visitedCountryFlags]
-        setVisitedCountryFlags(newCountryFlags)
+        const flag = country.flags.flags.png;
+        if (!visitedCountryFlags.includes(flag)) {
+            setVisitedCountryFlags([...visitedCountryFlags, flag]);
+        }
     }
     return (<>
         <h2>This is a country of length {countriesData.length}</h2>
