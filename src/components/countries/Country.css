@@ -1,12 +1,20 @@
-.countryStyle{
+.countryStyle {
     border: 2px rgb(207, 133, 106) solid;
     border-radius: 5%;
     margin: 20px;
     padding: 20px;
 }
-.countryVisited{
+
+.countryVisited {
     background-color: rgb(61, 45, 25);
 }
-.countryNotVisited{
+
+.countryNotVisited {
     background-color: rgb(39, 107, 184);
+}
+
+.btn-design {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
 }
